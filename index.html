@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TechK Compagnie | Mobile Invest</title>
+    <style>
+        :root {
+            --primary: #0052ff; --accent: #f0b90b; --success: #16a34a;
+            --bg: #0f172a; --card: #1e293b; --text: #ffffff;
+        }
+
+        body { 
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background: var(--bg); color: var(--text); overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header { 
+            background: var(--card); padding: 15px; text-align: center; 
+            border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; color: var(--primary); }
+
+        .container { padding: 20px; max-width: 500px; margin: 0 auto; }
+
+        /* PAGE ACCUEIL */
+        #home-page { text-align: center; padding-top: 40px; }
+        .hero-img { width: 80px; height: 80px; background: var(--primary); border-radius: 20px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 0 20px rgba(0,82,255,0.4); }
+
+        /* FORMULAIRE */
+        #invest-form { display: none; }
+        .form-card { background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.7rem; color: #94a3b8; margin-bottom: 5px; font-weight: bold; text-transform: uppercase; }
+        input, select { 
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #334155; 
+            background: #161e2e; color: white; font-size: 1rem; box-sizing: border-box; outline: none;
+        }
+
+        .phone-row { display: flex; gap: 8px; }
+        .phone-row select { width: 130px; font-size: 0.85rem; }
+
+        /* CALCULATEUR */
+        .calc-box { 
+            background: rgba(22, 163, 74, 0.1); border: 1px solid var(--success); 
+            padding: 15px; border-radius: 15px; margin: 15px 0; text-align: center;
+        }
+        .profit-val { font-size: 1.8rem; font-weight: 900; color: var(--success); }
+
+        /* BOUTONS */
+        .btn { 
+            width: 100%; padding: 18px; border-radius: 15px; font-weight: bold; 
+            border: none; font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+        }
+        .btn-start { background: var(--primary); color: white; margin-top: 20px; }
+        .btn-confirm { background: var(--success); color: white; box-shadow: 0 5px 15px rgba(22,163,74,0.3); }
+        
+        .footer-text { font-size: 0.65rem; color: #64748b; margin-top: 15px; text-align: center; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+    <header><div class="logo">TECHK COMPAGNIE</div></header>
+
+    <div class="container">
+        <!-- ACCUEIL -->
+        <div id="home-page">
+            <div class="hero-img">🚀</div>
+            <h1 style="font-size: 1.8rem;">Multipliez par 9</h1>
+            <p style="color: #94a3b8; margin-bottom: 40px;">Investissez 120$ et recevez 1080$ immédiatement après validation satellite.</p>
+            <button class="btn btn-start" onclick="showForm()">COMMENCER MAINTENANT</button>
+        </div>
+
+        <!-- FORMULAIRE -->
+        <div id="invest-form">
+            <div class="form-card">
+                <div class="input-group">
+                    <label>Nom & Prénom</label>
+                    <input type="text" id="name" placeholder="Votre nom">
+                </div>
+
+                <div class="input-group">
+                    <label>Téléphone WhatsApp</label>
+                    <div class="phone-row">
+                        <select id="prefix"></select>
+                        <input type="tel" id="tel" placeholder="Numéro">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Montant à investir ($)</label>
+                    <input type="number" id="amt" placeholder="Minimum 120" oninput="updateProfit()">
+                </div>
+
+                <div class="calc-box">
+                    <div style="font-size: 0.7rem; color: #94a3b8;">GAIN ESTIMÉ (X9)</div>
+                    <div class="profit-val" id="profit">0.00 $</div>
+                </div>
+
+                <button class="btn btn-confirm" onclick="finish()">VALIDER L'INVESTISSEMENT</button>
+                <div class="footer-text">Système sécurisé par cryptage SSL 256-bit.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Liste complète des codes pays
+        const codes = [
+            {n:"Afghanistan", c:"+93"}, {n:"Afrique du Sud", c:"+27"}, {n:"Algérie", c:"+213"}, {n:"Angola", c:"+244"}, {n:"Bénin", c:"+229"}, {n:"Burkina Faso", c:"+226"}, {n:"Burundi", c:"+257"}, {n:"Cameroun", c:"+237"}, {n:"Canada", c:"+1"}, {n:"Centrafrique", c:"+236"}, {n:"Congo-Brazza", c:"+242"}, {n:"Congo-Kinshasa", c:"+243"}, {n:"Côte d'Ivoire", c:"+225"}, {n:"Djibouti", c:"+253"}, {n:"Égypte", c:"+20"}, {n:"Émirats Arabes", c:"+971"}, {n:"France", c:"+33"}, {n:"Gabon", c:"+241"}, {n:"Guinée", c:"+224"}, {n:"Mali", c:"+223"}, {n:"Maroc", c:"+212"}, {n:"Maurice", c:"+230"}, {n:"Mauritanie", c:"+222"}, {n:"Niger", c:"+227"}, {n:"Nigéria", c:"+234"}, {n:"Rwanda", c:"+250"}, {n:"Sénégal", c:"+221"}, {n:"Tchad", c:"+235"}, {n:"Togo", c:"+228"}, {n:"Tunisie", c:"+216"}
+            // Ajoutez d'autres ici si besoin
+        ];
+
+        window.onload = function() {
+            const s = document.getElementById('prefix');
+            codes.sort((a,b) => a.n.localeCompare(b.n)).forEach(i => {
+                let o = document.createElement('option');
+                o.value = i.c; o.text = `${i.c} (${i.n})`;
+                s.appendChild(o);
+            });
+            s.value = "+237"; // Défaut Cameroun
+        };
+
+        function showForm() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('invest-form').style.display = 'block';
+        }
+
+        function updateProfit() {
+            const v = document.getElementById('amt').value;
+            document.getElementById('profit').innerText = v >= 120 ? (v * 9).toLocaleString() + ".00 $" : "0.00 $";
+        }
+
+        function finish() {
+            const n = document.getElementById('name').value;
+            const a = document.getElementById('amt').value;
+            const p = document.getElementById('prefix').value;
+            const t = document.getElementById('tel').value;
+
+            if(!n || !t || a < 120) {
+                alert("Veuillez remplir correctement les informations (Minimum 120$).");
+                return;
+            }
+
+            // ALERTE POP-UP
+            alert("✅ DOSSIER ENREGISTRÉ !\n\nContacter le support technique au numéro WhatsApp +237678690500 pour le moyen de paiement sécurisé.");
+
+            // REDIRECTION
+            const text = encodeURIComponent(`Bonjour TechK Support, je souhaite investir ${a}$ pour un profit de ${a*9}$.\nNom: ${n}\nTéléphone: ${p}${t}`);
+            window.location.href = `https://wa.me{text}`;
+        }
+    </script>
+</body>
+</html>
