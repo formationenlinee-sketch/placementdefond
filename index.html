@@ -3,153 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>TechK Compagnie | Mobile Invest</title>
+    <title>TechK Compagnie S.A. | Investissement Elite</title>
     <style>
         :root {
-            --primary: #0052ff; --accent: #f0b90b; --success: #16a34a;
-            --bg: #0f172a; --card: #1e293b; --text: #ffffff;
+            --primary: #001d3d; --accent: #003566; --gold: #ffc300;
+            --success: #00ef63; --bg: #fdfdfd; --card: #ffffff;
         }
 
         body { 
-            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            background: var(--bg); color: var(--text); overflow-x: hidden;
+            margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg); color: var(--primary);
         }
 
-        /* HEADER */
+        /* HEADER PREMIUM */
         header { 
-            background: var(--card); padding: 15px; text-align: center; 
-            border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100;
+            background: var(--primary); padding: 25px 15px; text-align: center; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); border-bottom: 4px solid var(--gold);
         }
-        .logo { font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; color: var(--primary); }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--gold); letter-spacing: 2px; }
 
-        .container { padding: 20px; max-width: 500px; margin: 0 auto; }
+        .container { padding: 20px; max-width: 600px; margin: 0 auto; }
 
-        /* PAGE ACCUEIL */
-        #home-page { text-align: center; padding-top: 40px; }
-        .hero-img { width: 80px; height: 80px; background: var(--primary); border-radius: 20px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 0 20px rgba(0,82,255,0.4); }
+        .hero-section { text-align: center; margin-bottom: 30px; }
+        .hero-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; color: var(--primary); }
+        .hero-subtitle { font-size: 0.9rem; color: #555; background: #eee; display: inline-block; padding: 5px 15px; border-radius: 50px; }
 
-        /* FORMULAIRE */
+        /* MOSAÏQUE VISUELLE */
+        .live-label { font-size: 0.8rem; font-weight: 800; color: #d00; margin: 20px 0 10px; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; }
+        .pulse { height: 10px; width: 10px; background: #d00; border-radius: 50%; box-shadow: 0 0 10px #d00; animation: pulse-red 1.5s infinite; }
+        @keyframes pulse-red { 0% { transform: scale(0.9); opacity: 1; } 70% { transform: scale(1.2); opacity: 0.4; } 100% { transform: scale(0.9); opacity: 1; } }
+
+        .investor-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px;
+        }
+
+        .investor-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 15px; border-radius: 18px; border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;
+        }
+
+        .inv-name { font-size: 0.85rem; font-weight: 700; color: #444; margin-bottom: 5px; display: block; }
+        .inv-profit { font-size: 1.1rem; font-weight: 900; color: var(--success); display: block; }
+        .inv-meta { font-size: 0.7rem; color: #888; margin-top: 8px; display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 5px; }
+
+        /* FORMULAIRE ÉLÉGANT */
         #invest-form { display: none; }
-        .form-card { background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .form-card { background: white; padding: 25px; border-radius: 25px; border: 1px solid #eee; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 6px; color: var(--accent); }
+        input, select { width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #f1f5f9; font-size: 1rem; background: #f8fafc; transition: 0.3s; }
+        input:focus { border-color: var(--accent); outline: none; background: white; }
         
-        .input-group { margin-bottom: 15px; }
-        label { display: block; font-size: 0.7rem; color: #94a3b8; margin-bottom: 5px; font-weight: bold; text-transform: uppercase; }
-        input, select { 
-            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #334155; 
-            background: #161e2e; color: white; font-size: 1rem; box-sizing: border-box; outline: none;
-        }
+        .calc-box { background: var(--primary); color: white; padding: 20px; border-radius: 20px; margin: 20px 0; text-align: center; border-left: 5px solid var(--gold); }
+        .profit-val { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
 
-        .phone-row { display: flex; gap: 8px; }
-        .phone-row select { width: 130px; font-size: 0.85rem; }
-
-        /* CALCULATEUR */
-        .calc-box { 
-            background: rgba(22, 163, 74, 0.1); border: 1px solid var(--success); 
-            padding: 15px; border-radius: 15px; margin: 15px 0; text-align: center;
-        }
-        .profit-val { font-size: 1.8rem; font-weight: 900; color: var(--success); }
-
-        /* BOUTONS */
-        .btn { 
-            width: 100%; padding: 18px; border-radius: 15px; font-weight: bold; 
-            border: none; font-size: 1.1rem; cursor: pointer; transition: 0.3s;
-        }
-        .btn-start { background: var(--primary); color: white; margin-top: 20px; }
-        .btn-confirm { background: var(--success); color: white; box-shadow: 0 5px 15px rgba(22,163,74,0.3); }
-        
-        .footer-text { font-size: 0.65rem; color: #64748b; margin-top: 15px; text-align: center; line-height: 1.4; }
+        /* BOUTONS MAJESTUEUX */
+        .btn { width: 100%; padding: 18px; border-radius: 15px; font-weight: 800; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-start { background: var(--primary); color: white; margin-top: 10px; box-shadow: 0 10px 20px rgba(0,29,61,0.3); }
+        .btn-confirm { background: var(--success); color: white; box-shadow: 0 10px 20px rgba(0,239,99,0.3); }
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
     </style>
 </head>
 <body>
 
-    <header><div class="logo">TECHK COMPAGNIE</div></header>
+    <header><div class="logo">TECHK COMPAGNIE S.A.</div></header>
 
     <div class="container">
-        <!-- ACCUEIL -->
+        <!-- PAGE ACCUEIL -->
         <div id="home-page">
-            <div class="hero-img">🚀</div>
-            <h1 style="font-size: 1.8rem;">Multipliez par 9</h1>
-            <p style="color: #94a3b8; margin-bottom: 40px;">Investissez 120$ et recevez 1080$ immédiatement après validation satellite.</p>
-            <button class="btn btn-start" onclick="showForm()">COMMENCER MAINTENANT</button>
+            <div class="hero-section">
+                <h1 class="hero-title">Gestion de Fortune & Actifs</h1>
+                <span class="hero-subtitle">Membre du Réseau Global Finance</span>
+            </div>
+            
+            <button class="btn btn-start" onclick="showForm()">Ouvrir un dossier de souscription</button>
+
+            <div class="live-label"><div class="pulse"></div> 40 Paiements validés ce jour</div>
+            
+            <div class="investor-grid" id="investor-list">
+                <!-- Mosaïque générée par JS -->
+            </div>
         </div>
 
         <!-- FORMULAIRE -->
         <div id="invest-form">
             <div class="form-card">
+                <h2 style="margin:0 0 20px 0; text-align:center; font-size:1.3rem;">Souscription Mandat Privé</h2>
+                
                 <div class="input-group">
-                    <label>Nom & Prénom</label>
-                    <input type="text" id="name" placeholder="Votre nom">
+                    <label>Nom complet du titulaire</label>
+                    <input type="text" id="name" placeholder="Ex: Marc Antoine">
                 </div>
 
                 <div class="input-group">
-                    <label>Téléphone WhatsApp</label>
-                    <div class="phone-row">
-                        <select id="prefix"></select>
-                        <input type="tel" id="tel" placeholder="Numéro">
-                    </div>
+                    <label>WhatsApp International</label>
+                    <input type="tel" id="tel" placeholder="+237 ...">
                 </div>
 
                 <div class="input-group">
-                    <label>Montant à investir ($)</label>
-                    <input type="number" id="amt" placeholder="Minimum 120" oninput="updateProfit()">
+                    <label>Devise de Règlement</label>
+                    <select id="currency" onchange="handleCurrencyChange()">
+                        <option value="USD">Dollar Américain (USD)</option>
+                        <option value="FCFA">Franc CFA (CEMAC)</option>
+                        <option value="EUR">Euro (Zone EUR)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Mode de transfert</label>
+                    <select id="method">
+                        <option value="Airtel Money">Airtel Money</option>
+                        <option value="Orange Money">Orange Money</option>
+                        <option value="MTN MoMo">MTN Mobile Money</option>
+                        <option value="Wave">Wave Transfer</option>
+                        <option value="Virement">Virement Bancaire SEPA</option>
+                        <option value="USDT">Crypto-actifs (USDT)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Coordonnées de réception des gains</label>
+                    <input type="text" id="receive_num" placeholder="Numéro ou RIB destination">
+                </div>
+
+                <div class="input-group">
+                    <label id="label-amt">Capital à engager (Min 110$)</label>
+                    <input type="number" id="amt" value="110" oninput="updateProfit()">
                 </div>
 
                 <div class="calc-box">
-                    <div style="font-size: 0.7rem; color: #94a3b8;">GAIN ESTIMÉ (X9)</div>
-                    <div class="profit-val" id="profit">0.00 $</div>
+                    <div style="font-size: 0.7rem; font-weight: 700; margin-bottom: 5px; opacity: 0.8;">LIQUIDATION ESTIMÉE</div>
+                    <div class="profit-val" id="profit">---</div>
                 </div>
 
-                <button class="btn btn-confirm" onclick="finish()">VALIDER L'INVESTISSEMENT</button>
-                <div class="footer-text">Système sécurisé par cryptage SSL 256-bit.</div>
+                <button class="btn btn-confirm" onclick="finish()">Finaliser la Souscription</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Liste complète des codes pays
-        const codes = [
-            {n:"Afghanistan", c:"+93"}, {n:"Afrique du Sud", c:"+27"}, {n:"Algérie", c:"+213"}, {n:"Angola", c:"+244"}, {n:"Bénin", c:"+229"}, {n:"Burkina Faso", c:"+226"}, {n:"Burundi", c:"+257"}, {n:"Cameroun", c:"+237"}, {n:"Canada", c:"+1"}, {n:"Centrafrique", c:"+236"}, {n:"Congo-Brazza", c:"+242"}, {n:"Congo-Kinshasa", c:"+243"}, {n:"Côte d'Ivoire", c:"+225"}, {n:"Djibouti", c:"+253"}, {n:"Égypte", c:"+20"}, {n:"Émirats Arabes", c:"+971"}, {n:"France", c:"+33"}, {n:"Gabon", c:"+241"}, {n:"Guinée", c:"+224"}, {n:"Mali", c:"+223"}, {n:"Maroc", c:"+212"}, {n:"Maurice", c:"+230"}, {n:"Mauritanie", c:"+222"}, {n:"Niger", c:"+227"}, {n:"Nigéria", c:"+234"}, {n:"Rwanda", c:"+250"}, {n:"Sénégal", c:"+221"}, {n:"Tchad", c:"+235"}, {n:"Togo", c:"+228"}, {n:"Tunisie", c:"+216"}
-            // Ajoutez d'autres ici si besoin
-        ];
-
-        window.onload = function() {
-            const s = document.getElementById('prefix');
-            codes.sort((a,b) => a.n.localeCompare(b.n)).forEach(i => {
-                let o = document.createElement('option');
-                o.value = i.c; o.text = `${i.c} (${i.n})`;
-                s.appendChild(o);
-            });
-            s.value = "+237"; // Défaut Cameroun
+        const config = {
+            USD: { min: 110, sym: "USD" },
+            FCFA: { min: 50000, sym: "FCFA" },
+            EUR: { min: 100, sym: "EUR" }
         };
 
-        function showForm() {
-            document.getElementById('home-page').style.display = 'none';
-            document.getElementById('invest-form').style.display = 'block';
+        const names = ["Jean-Pierre M.", "Andréa K.", "Moussa G.", "Sophie T.", "Lucas B.", "Christian V.", "Emma D.", "Nicolas S.", "Matteo F.", "Claire R.", "Antoine L.", "David H.", "Isabella G.", "Jonas W.", "Elena M.", "Olivier P."];
+
+        function generateInvestors() {
+            const grid = document.getElementById('investor-list');
+            let html = "";
+            for(let i=0; i<40; i++) {
+                const name = names[Math.floor(Math.random() * names.length)];
+                const keys = ['USD', 'FCFA', 'EUR'];
+                const cur = config[keys[Math.floor(Math.random()*3)]];
+                const cap = Math.floor(Math.random() * 5000) + cur.min;
+                const hour = Math.floor(Math.random() * 23);
+                const min = Math.floor(Math.random() * 59);
+                const time = (hour < 10 ? '0'+hour : hour) + ":" + (min < 10 ? '0'+min : min);
+
+                html += `
+                    <div class="investor-card">
+                        <span class="inv-name">${name}</span>
+                        <span class="inv-profit">+${(cap*9).toLocaleString()} ${cur.sym}</span>
+                        <div class="inv-meta">
+                            <span>Mise: ${cap.toLocaleString()}</span>
+                            <span>${time}</span>
+                        </div>
+                    </div>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function handleCurrencyChange() {
+            const cur = document.getElementById('currency').value;
+            const amtInput = document.getElementById('amt');
+            amtInput.value = config[cur].min;
+            document.getElementById('label-amt').innerText = `Capital à engager (Min ${config[cur].min} ${config[cur].sym})`;
+            updateProfit();
         }
 
         function updateProfit() {
             const v = document.getElementById('amt').value;
-            document.getElementById('profit').innerText = v >= 120 ? (v * 9).toLocaleString() + ".00 $" : "0.00 $";
+            const cur = document.getElementById('currency').value;
+            document.getElementById('profit').innerText = v > 0 ? (v * 9).toLocaleString() + " " + config[cur].sym : "---";
+        }
+
+        function showForm() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('invest-form').style.display = 'block';
+            updateProfit();
+            window.scrollTo(0,0);
         }
 
         function finish() {
             const n = document.getElementById('name').value;
             const a = document.getElementById('amt').value;
-            const p = document.getElementById('prefix').value;
             const t = document.getElementById('tel').value;
+            const cur = document.getElementById('currency').value;
 
-            if(!n || !t || a < 120) {
-                alert("Veuillez remplir correctement les informations (Minimum 120$).");
+            if(!n || !t || a < config[cur].min) {
+                alert("Erreur: Dossier incomplet ou montant insuffisant.");
                 return;
             }
 
-            // ALERTE POP-UP
-            alert("✅ DOSSIER ENREGISTRÉ !\n\nContacter le support technique au numéro WhatsApp +237678690500 pour le moyen de paiement sécurisé.");
+            alert("PROCÉDURE D'URGENCE\n\nMandat enregistré sous le numéro #TK-" + Math.floor(Math.random()*9000+1000) + ".\n\nVeuillez écrire au support technique au +237 678 690 500 pour valider le transfert.");
 
-            // REDIRECTION
-            const text = encodeURIComponent(`Bonjour TechK Support, je souhaite investir ${a}$ pour un profit de ${a*9}$.\nNom: ${n}\nTéléphone: ${p}${t}`);
-            window.location.href = `https://wa.me{text}`;
+            const msg = encodeURIComponent(`URGENT: NOUVELLE SOUSCRIPTION S.A.\n---\nTitulaire: ${n}\nContact: ${t}\nInvestissement: ${a} ${cur}\nMode: ${document.getElementById('method').value}\nLiquidation Prévue: ${a*9} ${cur}`);
+            window.location.href = `https://wa.me{msg}`;
         }
+
+        window.onload = generateInvestors;
     </script>
 </body>
 </html>
